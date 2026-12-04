@@ -1,0 +1,274 @@
+/* ==========================
+   RESET ET VARIABLES
+========================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --text-color: #202124;
+  --bg-color: #ffffff;
+  --border-color: #dfe1e5;
+  --accent-color: #4285f4;
+  --button-bg: #f8f9fa;
+  --button-border: #f8f9fa;
+  --button-text: #3c4043;
+  --button-hover-border: #dadce0;
+  --focus-color: #1a73e8;
+  --advanced-color: #d93025;
+  --advanced-button-bg: #4d90fe;
+  --advanced-button-border: #3079ed;
+  --advanced-button-hover: #357ae8;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  color: var(--text-color);
+  background-color: var(--bg-color);
+}
+
+/* ==========================
+   NAVIGATION
+========================== */
+
+header {
+  width: 100%;
+  padding: 20px 30px;
+}
+
+nav {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 25px;
+}
+
+nav a {
+  color: var(--text-color);
+  text-decoration: none;
+  font-size: 13px;
+}
+
+nav a:hover {
+  text-decoration: underline;
+}
+
+nav a[aria-current="page"] {
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* ==========================
+   CONTENU PRINCIPAL
+========================== */
+
+main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 100px;
+}
+
+h1 {
+  font-size: 80px;
+  font-weight: 500;
+  letter-spacing: -5px;
+  margin-bottom: 30px;
+}
+
+/* ==========================
+   LOGO GOOGLE MULTICOLORE
+========================== */
+
+.google-logo {
+  display: flex;
+}
+
+.google-logo .blue {
+  color: #4285f4;
+}
+
+.google-logo .red {
+  color: #ea4335;
+}
+
+.google-logo .yellow {
+  color: #fbbc05;
+}
+
+.google-logo .green {
+  color: #34a853;
+}
+
+/* ==========================
+   FORMULAIRE DE RECHERCHE
+========================== */
+
+form {
+  width: 100%;
+  max-width: 580px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+input[type="text"] {
+  width: 100%;
+  height: 46px;
+  padding: 0 20px;
+  border: 2px solid var(--border-color);
+  border-radius: 30px;
+  outline: none;
+  font-size: 16px;
+}
+
+/* ==========================
+   BOUTONS
+========================== */
+
+.buttons {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+input[type="submit"] {
+  padding: 10px 18px;
+  background-color: var(--button-bg);
+  border: 1px solid var(--button-border);
+  border-radius: 4px;
+  color: var(--button-text);
+  font-size: 14px;
+  cursor: pointer;
+}
+
+input[type="submit"]:hover {
+  border-color: var(--button-hover-border);
+}
+
+/* ==========================
+   ETATS DE FOCUS ACCESSIBLES
+========================== */
+
+nav a:focus-visible,
+input[type="submit"]:focus-visible {
+  outline: 2px solid var(--focus-color);
+  outline-offset: 2px;
+}
+
+/* ==========================
+   GOOGLE IMAGES
+========================== */
+
+h2 {
+  font-size: 22px;
+  font-weight: 400;
+  color: var(--accent-color);
+  margin-top: -25px;
+  margin-bottom: 30px;
+}
+
+/* ==========================
+   ADVANCED SEARCH
+========================== */
+
+.advanced-page main {
+  margin: 100px 20px 0;
+}
+
+.advanced-page h1 {
+  width: 100%;
+  max-width: 900px;
+  font-size: 28px;
+  letter-spacing: 0;
+  color: var(--advanced-color);
+  text-align: left;
+  margin-bottom: 35px;
+}
+
+.advanced-page form {
+  max-width: 900px;
+}
+
+.form-group {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 250px minmax(200px, 100%);
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  font-size: 13px;
+  text-align: right;
+}
+
+.form-group input[type="text"] {
+  height: 30px;
+  border-radius: 2px;
+  font-size: 13px;
+  padding: 0 10px;
+}
+
+.advanced-page .buttons {
+  width: 100%;
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 10px;
+}
+
+.advanced-page input[type="submit"] {
+  background-color: var(--advanced-button-bg);
+  border-color: var(--advanced-button-border);
+  color: #ffffff;
+  font-weight: bold;
+}
+
+.advanced-page input[type="submit"]:hover {
+  background-color: var(--advanced-button-hover);
+}
+
+/* ==========================
+   RESPONSIVE DESIGN
+========================== */
+
+@media (max-width: 768px) {
+  header {
+    padding: 18px;
+  }
+
+  main {
+    margin: 80px 20px 0;
+  }
+
+  h1 {
+    font-size: 65px;
+  }
+
+  form {
+    max-width: 100%;
+  }
+
+  .advanced-page main {
+    margin: 40px 20px;
+  }
+
+  .form-group {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .form-group label {
+    text-align: left;
+  }
+
+  .buttons {
+    flex-wrap: wrap;
+  }
+}
